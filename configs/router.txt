@@ -3,6 +3,7 @@
 enable
 configure terminal
 hostname R1
+ip routing
 !
 interface GigabitEthernet0/0
  description Trunk to CORE1 Fa0/12
