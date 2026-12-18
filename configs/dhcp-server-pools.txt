@@ -1,0 +1,10 @@
+DHCP-SRV (Server-PT)  Desktop > IP Configuration > Static
+  IPv4 10.10.60.10   Mask 255.255.255.240   Gateway 10.10.60.1   DNS 10.10.60.10
+
+Services > DHCP > Service ON. Add one pool at a time (also edit or delete the default "serverPool"):
+
+Pool     Gateway      DNS          Start IP     Mask              Max users
+ADMIN    10.10.10.1   10.10.60.10  10.10.10.10  255.255.255.192   50
+STAFF    10.10.20.1   10.10.60.10  10.10.20.10  255.255.255.128   100
+STUDENT  10.10.30.1   10.10.60.10  10.10.30.10  255.255.255.0     200
+EXAM     10.10.40.1   10.10.60.10  10.10.40.10  255.255.255.192   50
