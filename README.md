@@ -1,6 +1,6 @@
 # Ezitech College Campus - Segmented, Redundant Network (Handover Package)
 
-Public repo: see `link.txt`.
+Public repo: https://github.com/Joseph-Ansari/Ezitech-Campus-Network-Handover (also in `link.txt`).
 
 ## Project status: all five planned tasks delivered
 Each task in the plan has its deliverable in this repository. ACLs between VLANs, a second router and a management VLAN were not part of the five tasks and are listed under "Future improvements" below, so they are not claimed as built.
