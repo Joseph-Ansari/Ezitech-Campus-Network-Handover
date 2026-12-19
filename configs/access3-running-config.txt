@@ -1,7 +1,7 @@
 ACCESS3#show running-config
 Building configuration...
-
-Current configuration : 1400 bytes
+ 
+Current configuration : 1373 bytes
 !
 version 15.0
 no service timestamps log datetime msec
@@ -73,7 +73,6 @@ interface FastEthernet0/23
  spanning-tree bpduguard enable
 !
 interface FastEthernet0/24
- switchport access vlan 30
  switchport trunk allowed vlan 10,20,30,40,50,60
  switchport mode trunk
 !
@@ -99,3 +98,4 @@ line vty 5 15
 !
 !
 end
+ 
