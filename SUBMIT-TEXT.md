@@ -1,7 +1,7 @@
-# Text for the portal
+# Text for the portal (Task 5)
 
-## What you did
-I built router-on-a-stick: R1 connects to a CORE1 trunk port and has dot1q sub-interfaces for VLANs 10-60, with ip helper-address pointing to a DHCP server in the SERVERS VLAN. Hosts in different VLANs can now ping each other and get DHCP leases through the relay. The hardest part was finding free ports on CORE1 (I used Fa0/12 for the router), and I left out ACLs and router redundancy.
+## What you did (60+ characters)
+I built the handover package for the campus network: /configs with the router and switch configs, /outputs with the ping, DHCP, routing and trunk outputs, and /docs with the IP plan, deployment steps and a 5-step test checklist, plus a README and link.txt. The hardest part was collecting a running-config from every device so the files match what is running. With this package the full project (all 5 tasks) is complete. I left out ACLs and a second router.
 
-## Supervisor question: where is configs/router.txt and why built that way?
-It is in the repo at configs/router.txt. I used one physical link with a sub-interface per VLAN (encapsulation dot1q plus a gateway IP) so one router port routes between all VLANs without needing six cables. The helper-address on each client VLAN relays DHCP broadcasts to the single central server, so I did not need a DHCP server in every VLAN.
+## Supervisor question: where are /configs, /outputs and /docs with .txt files, and why built that way?
+They are the three top-level folders of the repo: configs/ has each device's running-config as a .txt, outputs/ has the show and test outputs as .txt, and docs/ has the IP/VLAN plan, deployment steps and checklist as .txt. I separated them so one IT person can find what to restore (configs), what proves it works (outputs) and how to rebuild and test it (docs) without asking us.

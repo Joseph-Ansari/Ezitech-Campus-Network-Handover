@@ -1,0 +1,24 @@
+CORE1#show interfaces trunk
+Port        Mode         Encapsulation  Status        Native vlan
+Po1         on           802.1q         trunking      1
+Fa0/2       on           802.1q         trunking      1
+Fa0/3       on           802.1q         trunking      1
+Fa0/12      on           802.1q         trunking      1
+
+Port        Vlans allowed on trunk
+Po1         10,20,30,40,50,60
+Fa0/2       10,20,30,40,50,60
+Fa0/3       10,20,30,40,50,60
+Fa0/12      10,20,30,40,50,60
+
+Port        Vlans allowed and active in management domain
+Po1         10,20,30,40,50,60
+Fa0/2       10,20,30,40,50,60
+Fa0/3       10,20,30,40,50,60
+Fa0/12      10,20,30,40,50,60
+
+Port        Vlans in spanning tree forwarding state and not pruned
+Po1         10,20,30,40,50,60
+Fa0/2       10,20,30,40,50,60
+Fa0/3       10,20,30,40,50,60
+Fa0/12      10,20,30,40,50,60

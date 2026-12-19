@@ -1,0 +1,14 @@
+5-STEP TEST CHECKLIST (tick each box and keep the proof file)
+
+[ ] 1. VLANs and trunks: "show vlan brief" lists VLANs 10-60; "show interfaces trunk" shows Po1 and Fa0/12 trunking.
+       Proof: outputs/show_vlan_brief_core1.txt, outputs/show_interfaces_trunk_core1.txt
+[ ] 2. EtherChannel: "show etherchannel summary" shows Po1 in use (flags SU) with Gi0/1 and Gi0/2 bundled (P).
+       Proof: outputs/show_etherchannel_summary.txt
+[ ] 3. Router sub-interfaces: "show ip interface brief" on R1 shows Gi0/0.10 to .60 up/up.
+       Proof: outputs/show_ip_interface_brief_r1.txt
+[ ] 4. Routing and cross-VLAN ping: "show ip route" lists all six subnets; Student PC pings Staff PC with 0% loss.
+       Proof: outputs/show_ip_route_r1.txt, outputs/ping_cross_vlan.txt
+[ ] 5. DHCP relay: Student PC set to DHCP gets 10.10.30.x and "DHCP Servers" = 10.10.60.10.
+       Proof: outputs/dhcp_lease.txt
+
+Redundancy check (optional): unplug one EtherChannel cable; pings must still work.

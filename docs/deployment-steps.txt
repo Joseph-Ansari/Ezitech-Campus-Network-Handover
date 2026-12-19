@@ -1,0 +1,14 @@
+DEPLOYMENT STEPS (rebuild from scratch)
+
+1. Devices: 2 core switches (3560) CORE1/CORE2, 4 access switches (2960) ACCESS1-4, router 2911 R1, Server-PT, PCs.
+2. VLANs: create VLANs 10 ADMIN, 20 STAFF, 30 STUDENT, 40 EXAM, 50 CCTV, 60 SERVERS on all switches.
+3. Access ports: put each PC port in its VLAN (switchport mode access / switchport access vlan <id>).
+4. Trunks: dot1q trunks between all switches, allowed VLANs 10-60 (3560: switchport trunk encapsulation dot1q first).
+5. EtherChannel: bundle CORE1 Gi0/1-2 with CORE2 Gi0/1-2 into Po1 (LACP active) (see core running configs).
+6. Router: cable R1 Gi0/0 to CORE1 Fa0/12, paste configs/core1-changes.txt on CORE1, then configs/router.txt on R1.
+7. DHCP server: Server0 on CORE1 Fa0/11 (VLAN 60), IP 10.10.60.10/28, gateway 10.10.60.1, pools per configs/dhcp-server-pools.txt.
+8. Clients: set PCs to DHCP. Check each address matches its VLAN subnet.
+9. Test with docs/test-checklist.txt and save outputs in /outputs.
+10. Save "write memory" on every device and save topology.pkt.
+
+RECOVERY: if a device is lost, load its configs/<device>-running-config.txt into a new device and re-cable per the topology.

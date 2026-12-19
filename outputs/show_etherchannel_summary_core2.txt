@@ -1,0 +1,8 @@
+CORE2#show etherchannel summary
+Number of channel-groups in use: 1
+Number of aggregators:           1
+
+Group  Port-channel  Protocol    Ports
+------+-------------+-----------+----------------------------------------------
+
+1      Po1(SU)           -      Gig0/1(P) Gig0/2(P)

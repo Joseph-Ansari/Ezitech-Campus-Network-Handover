@@ -1,0 +1,18 @@
+COMMANDS TO RUN IN PACKET TRACER (then paste each output into the matching file)
+Open each device > CLI tab > enable. Press Space to page long output.
+
+For EVERY device (CORE1, CORE2, ACCESS1-4, R1): show running-config
+  -> configs/<device>-running-config.txt   (R1 -> configs/r1-running-config.txt)
+
+CORE1:
+  show vlan brief                -> outputs/show_vlan_brief_core1.txt
+  show interfaces trunk          -> outputs/show_interfaces_trunk_core1.txt
+  show etherchannel summary      -> outputs/show_etherchannel_summary.txt
+  show spanning-tree             -> outputs/show_spanning_tree.txt
+CORE2 (optional extras): show etherchannel summary, show spanning-tree
+  -> outputs/show_etherchannel_summary_core2.txt, outputs/show_spanning_tree_core2.txt
+Student PC: ipconfig /all        -> outputs/dhcp_lease.txt (done)
+Student PC: ping <Staff IP>      -> outputs/ping_cross_vlan.txt (done)
+R1: show ip route                -> outputs/show_ip_route_r1.txt (done)
+R1: show ip interface brief      -> outputs/show_ip_interface_brief_r1.txt (done)
+Server0: screenshot of Services > DHCP pool table (optional, save as docs/dhcp-pools-screenshot.png)

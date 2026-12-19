@@ -1,0 +1,17 @@
+IP / VLAN PLAN (VLSM, 10.10.0.0/16 block)
+
+VLAN  Name     Subnet          Mask             Gateway (R1)  Usable hosts
+10    ADMIN    10.10.10.0/26   255.255.255.192  10.10.10.1    62
+20    STAFF    10.10.20.0/25   255.255.255.128  10.10.20.1    126
+30    STUDENT  10.10.30.0/24   255.255.255.0    10.10.30.1    254
+40    EXAM     10.10.40.0/26   255.255.255.192  10.10.40.1    62
+50    CCTV     10.10.50.0/26   255.255.255.192  10.10.50.1    62
+60    SERVERS  10.10.60.0/28   255.255.255.240  10.10.60.1    14
+
+Fixed addresses:
+  DHCP server (Server0)  10.10.60.10  on CORE1 Fa0/11, VLAN 60
+  R1 Gi0/0               trunk to CORE1 Fa0/12 (sub-interfaces .10 .20 .30 .40 .50 .60)
+  EtherChannel           Po1 = CORE1 Gi0/1 + Gi0/2 <-> CORE2 Gi0/1 + Gi0/2 (802.1Q trunk, VLANs 10-60)
+
+DHCP pools (server 10.10.60.10): ADMIN, STAFF, STUDENT, EXAM. CCTV and SERVERS use static addresses.
+Trunk native VLAN: 1 (VLANs allowed: 10,20,30,40,50,60).

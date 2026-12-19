@@ -1,50 +1,89 @@
-# Task 4 - Network Segmentation and Redundant Switching (Router-on-a-Stick + DHCP Relay)
+# Ezitech College Campus - Segmented, Redundant Network (Handover Package)
 
-Cisco Packet Tracer campus network: 2 core switches (3560) joined by an EtherChannel, 4 access switches (2960), PCs, one router (R1) and one DHCP server.
+Public repo: see `link.txt`.
 
-## 1. Topology
-R1 Gi0/0 --- CORE1 Fa0/12 (802.1Q trunk). DHCP-SRV --- CORE1 Fa0/11 (access, VLAN 60). CORE1 and CORE2 are joined by EtherChannel Po1 (Fa0/2, Fa0/3). File: `topology.pkt`.
+## Project status: COMPLETE
+All five tasks of the project are finished and documented:
+| # | Task | Status |
+|---|---|---|
+| 1 | VLSM IP scheme and VLAN matrix | Done (`docs/ip-vlan-plan.txt`) |
+| 2 | VLANs, access ports and 802.1Q trunks | Done (`configs/`) |
+| 3 | EtherChannel between core switches | Done (`outputs/show_etherchannel_summary.txt`) |
+| 4 | Inter-VLAN routing and DHCP relay (router-on-a-stick) | Done (`configs/router.txt`, `outputs/`) |
+| 5 | Handover package | Done (this repository) |
 
-## 2. VLAN and IP plan
-| VLAN | Name | Subnet | Gateway (R1 sub-interface) |
+## 1. Project overview
+The college ran a flat LAN: student laptops reached exam and CCTV systems, and one switch or one link failure took floors down. This package documents a segmented and redundant replacement built in Cisco Packet Tracer: six VLANs, 802.1Q trunks, an EtherChannel between the core switches, and a router-on-a-stick with a DHCP relay.
+
+## 2. Design
+- **VLANs/VLSM:** six VLANs sized to need (table below).
+- **Redundancy:** CORE1 and CORE2 are joined by a 2-link EtherChannel (Po1).
+- **Inter-VLAN routing:** R1 Gi0/0 trunks to CORE1 Fa0/12 with a sub-interface per VLAN.
+- **DHCP:** one central server (10.10.60.10) in VLAN 60, reached through `ip helper-address` on the client VLANs.
+
+### IP / VLAN table
+| VLAN | Name | Subnet | Gateway |
 |---|---|---|---|
-| 10 | ADMIN | 10.10.10.0/26 | 10.10.10.1 (Gi0/0.10) |
-| 20 | STAFF | 10.10.20.0/25 | 10.10.20.1 (Gi0/0.20) |
-| 30 | STUDENT | 10.10.30.0/24 | 10.10.30.1 (Gi0/0.30) |
-| 40 | EXAM | 10.10.40.0/26 | 10.10.40.1 (Gi0/0.40) |
-| 50 | CCTV | 10.10.50.0/26 | 10.10.50.1 (Gi0/0.50) |
-| 60 | SERVERS | 10.10.60.0/28 | 10.10.60.1 (Gi0/0.60) |
+| 10 | ADMIN | 10.10.10.0/26 | 10.10.10.1 |
+| 20 | STAFF | 10.10.20.0/25 | 10.10.20.1 |
+| 30 | STUDENT | 10.10.30.0/24 | 10.10.30.1 |
+| 40 | EXAM | 10.10.40.0/26 | 10.10.40.1 |
+| 50 | CCTV | 10.10.50.0/26 | 10.10.50.1 |
+| 60 | SERVERS | 10.10.60.0/28 | 10.10.60.1 |
 
-## 3. What was built
-- CORE1 Fa0/12 is a dot1q trunk (VLANs 10-60) to R1 Gi0/0. See `configs/core1-changes.txt`.
-- R1 has one sub-interface per VLAN with `encapsulation dot1q <id>` and the gateway IP. See `configs/router.txt`.
-- `ip helper-address 10.10.60.10` is on the sub-interfaces of VLANs 10-50, so DHCP broadcasts are relayed to the server in VLAN 60.
-- The DHCP server has one pool per VLAN. See `configs/dhcp-server-pools.txt`.
-- The router uses Fa0/12 because CORE1 Gig0/1 was already in use. The link runs at 100 Mbps, which is fine for a lab.
+### Topology diagram
+![Topology](topology.PNG)
 
-## 4. Tests
-- Cross-VLAN ping, Student to Staff: `outputs/ping_cross_vlan.txt`
-- DHCP lease via relay: `outputs/dhcp_lease.txt`
-
-## 5. Left out
-No ACLs between VLANs, no VLAN 99 management, and no second router (single point of failure).
-
-## 6. Routing table (R1, `show ip route`)
 ```
-Gateway of last resort is not set
+                 +-------+
+                 |  R1   |  Gi0/0 (dot1q sub-interfaces .10-.60)
+                 +---+---+
+                     | trunk (CORE1 Fa0/12)
+ DHCP-SRV --Fa0/11-- CORE1 ===== EtherChannel Po1 (Gi0/1+Gi0/2) ===== CORE2
+ 10.10.60.10         |  |                                              |  |
+                ACCESS1 ACCESS2                                 ACCESS3 ACCESS4
+                  PCs     PCs                                     PCs     PCs
+```
 
-     10.0.0.0/8 is variably subnetted, 12 subnets, 5 masks
+## 3. Repository layout
+- `configs/` - router and switch configs (`*-running-config.txt`, `router.txt`, `core1-changes.txt`, `dhcp-server-pools.txt`)
+- `outputs/` - show-command and test outputs
+- `docs/` - IP/VLAN plan, deployment steps, test checklist, command list
+- `topology.pkt`, `topology.PNG` - Packet Tracer file and image
+- `link.txt` - this repository's public URL
+
+## 4. Deployment instructions
+Full steps: `docs/deployment-steps.txt`. Short version:
+1. Create the VLANs and trunks on all switches; set access ports per VLAN.
+2. Build the EtherChannel between CORE1 and CORE2.
+3. Cable R1 Gi0/0 to CORE1 Fa0/12; apply `configs/core1-changes.txt` and `configs/router.txt`.
+4. Set up the DHCP server (10.10.60.10) with the pools in `configs/dhcp-server-pools.txt`.
+5. Set clients to DHCP, run the test checklist, run `write memory` everywhere.
+
+## 5. Test checklist
+Full version with proof files: `docs/test-checklist.txt`.
+1. VLANs exist and trunks are up (`show vlan brief`, `show interfaces trunk`).
+2. EtherChannel Po1 is bundled (`show etherchannel summary`).
+3. R1 sub-interfaces are up/up (`show ip interface brief`).
+4. All six subnets are in `show ip route`, and Student pings Staff with 0% loss.
+5. A client gets its address from DHCP server 10.10.60.10 through the relay.
+
+### Routing table excerpt (R1)
+```
 C       10.10.10.0/26 is directly connected, GigabitEthernet0/0.10
-L       10.10.10.1/32 is directly connected, GigabitEthernet0/0.10
 C       10.10.20.0/25 is directly connected, GigabitEthernet0/0.20
-L       10.10.20.1/32 is directly connected, GigabitEthernet0/0.20
 C       10.10.30.0/24 is directly connected, GigabitEthernet0/0.30
-L       10.10.30.1/32 is directly connected, GigabitEthernet0/0.30
 C       10.10.40.0/26 is directly connected, GigabitEthernet0/0.40
-L       10.10.40.1/32 is directly connected, GigabitEthernet0/0.40
 C       10.10.50.0/26 is directly connected, GigabitEthernet0/0.50
-L       10.10.50.1/32 is directly connected, GigabitEthernet0/0.50
 C       10.10.60.0/28 is directly connected, GigabitEthernet0/0.60
-L       10.10.60.1/32 is directly connected, GigabitEthernet0/0.60
 ```
-All six VLAN subnets are present.
+Full output: `outputs/show_ip_route_r1.txt`.
+
+## 6. Notes
+The CORE1-CORE2 EtherChannel (Po1, Gi0/1 + Gi0/2) uses static mode (`channel-group 1 mode on`) on both cores, because LACP negotiation stayed suspended in Packet Tracer.
+
+## 7. Limitations
+No ACLs between VLANs yet (students can still route to exam/CCTV), a single router (single point of failure), and no management VLAN.
+
+## 8. Link
+Public GitHub URL: see `link.txt`.
