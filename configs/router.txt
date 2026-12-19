@@ -40,4 +40,3 @@ interface GigabitEthernet0/0.60
 !
 end
 write memory
- 

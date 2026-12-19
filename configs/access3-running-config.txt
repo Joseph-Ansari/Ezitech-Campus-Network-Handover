@@ -1,6 +1,6 @@
 ACCESS3#show running-config
 Building configuration...
- 
+
 Current configuration : 1373 bytes
 !
 version 15.0
@@ -98,4 +98,3 @@ line vty 5 15
 !
 !
 end
- 
